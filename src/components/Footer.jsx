@@ -2,6 +2,8 @@
 import Icon from "./Icons";
 
 export default function Footer() {
+  const safeLink = "/"; // رابط آمن بدل #
+
   return (
     <footer dir="rtl" className="border-t border-white/5 py-12">
       <div className="section-wrap">
@@ -26,25 +28,29 @@ export default function Footer() {
           {[
             {
               title: "الخدمات",
-              links: ["مراقبة ذكية","قفل بيومتري","إنذار حريق","تحكم بالدخول"],
+              links: ["مراقبة ذكية", "قفل بيومتري", "إنذار حريق", "تحكم بالدخول"],
             },
             {
               title: "الشركة",
-              links: ["من نحن","مشاريعنا","شهاداتنا","المدونة"],
+              links: ["من نحن", "مشاريعنا", "شهاداتنا", "المدونة"],
             },
             {
               title: "الدعم",
-              links: ["تواصل معنا","الأسئلة الشائعة","سياسة الخصوصية","الضمان"],
+              links: ["تواصل معنا", "الأسئلة الشائعة", "سياسة الخصوصية", "الضمان"],
             },
           ].map((col) => (
             <div key={col.title}>
-              <h4 className="font-display font-600 text-white text-sm mb-4">{col.title}</h4>
+              <h4 className="font-display font-600 text-white text-sm mb-4">
+                {col.title}
+              </h4>
+
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link}>
-                    <a href="#"
-                       className="font-body text-sm text-steel-400 hover:text-white
-                                  transition-colors duration-200">
+                    <a
+                      href={safeLink}
+                      className="font-body text-sm text-steel-400 hover:text-white transition-colors duration-200"
+                    >
                       {link}
                     </a>
                   </li>
@@ -55,14 +61,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4
-                        pt-8 border-t border-white/5">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5">
           <p className="font-body text-xs text-steel-500">
             © {new Date().getFullYear()} SafeHaven. جميع الحقوق محفوظة.
           </p>
+
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            <span className="font-mono text-[10px] text-green-400">الأنظمة تعمل بشكل طبيعي</span>
+            <span className="font-mono text-[10px] text-green-400">
+              الأنظمة تعمل بشكل طبيعي
+            </span>
           </div>
         </div>
       </div>
